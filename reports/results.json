@@ -1,0 +1,63 @@
+{
+  "_note": "Populated by scripts/03_estimate_ate.py and scripts/04_run_uplift.py",
+  "ate": {
+    "NAIVE": {
+      "ate": 0.0011527386424621414,
+      "ci_lower": 0.0009733407563381513,
+      "ci_upper": 0.0013374618523496451,
+      "ci_level": 0.95
+    },
+    "IPW": {
+      "ate": 0.0010425328335414395,
+      "ci_lower": 0.0008581738618709177,
+      "ci_upper": 0.0012315158243123212,
+      "ci_level": 0.95
+    },
+    "AIPW": {
+      "ate": -0.0001270373901599839,
+      "ci_lower": -0.00013794176838184604,
+      "ci_upper": -0.00011561238045636974,
+      "ci_level": 0.95
+    }
+  },
+  "psm": {
+    "n_matched_pairs": 278946,
+    "caliper_logit": 0.011388834908513203,
+    "pct_treated_retained": 13.9,
+    "smd_pre_max": 0.0486904924360025,
+    "smd_post_max": 0.009641891162175108,
+    "all_smd_post_below_01": true
+  },
+  "uplift": {
+    "T-Learner": {
+      "qini_coefficient": 0.09726014006791177,
+      "auuc": 19.095407500000007,
+      "best_params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "persuadable_top20pct": {
+        "conversion_lift": 0.0020419935930173173,
+        "targeted_conversion_rate": 0.005130228887134964,
+        "baseline_conversion_rate": 0.003088235294117647,
+        "relative_lift_pct": 66.1216972977036
+      }
+    },
+    "X-Learner": {
+      "qini_coefficient": -0.8546140577249576,
+      "auuc": -167.78922666666665,
+      "best_params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "persuadable_top20pct": {
+        "conversion_lift": -0.002691077181059971,
+        "targeted_conversion_rate": 0.00039715811305767617,
+        "baseline_conversion_rate": 0.003088235294117647,
+        "relative_lift_pct": -87.1396420533705
+      }
+    }
+  }
+}

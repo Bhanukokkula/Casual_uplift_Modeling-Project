@@ -1,0 +1,41 @@
+# Data (never commit raw or processed data)
+data/raw/
+data/processed/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb~
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports (figures are generated; results.json is committed)
+reports/figures/*.png
+reports/figures/*.svg
+
+# Credentials / secrets
+.env
+*.key

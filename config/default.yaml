@@ -1,0 +1,53 @@
+seed: 42
+
+paths:
+  raw_data: data/raw/criteo-research-uplift-v2.1.csv.gz
+  processed_data: data/processed/criteo_uplift.parquet
+  matched_data: data/processed/matched_cohort.parquet
+  figures: reports/figures
+  results: reports/results.json
+
+data:
+  subsample_n: 2_000_000       # Set to null for full 14M run
+  subsample_seed: 42
+  feature_cols: [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
+  treatment_col: treatment
+  outcome_col: conversion
+  exposure_col: exposure
+
+psm:
+  model: logistic_regression
+  caliper_sd_multiplier: 0.2   # Austin (2011) standard: 0.2 × SD(logit(PS))
+  n_neighbors: 1
+  smd_threshold: 0.1
+
+ipw:
+  trim_lower_pct: 1
+  trim_upper_pct: 99
+
+bootstrap:
+  n_resamples: 1000
+  ci_level: 0.95
+  seed: 42
+
+uplift:
+  test_size: 0.2
+  val_size: 0.1
+  stratify_cols: [treatment, conversion]
+  xgboost:
+    n_estimators: [100, 200]
+    max_depth: [4, 6]
+    learning_rate: [0.05, 0.1]
+    subsample: 0.8
+    colsample_bytree: 0.8
+    use_label_encoder: false
+    eval_metric: logloss
+    n_jobs: -1
+    random_state: 42
+
+visualization:
+  color_treatment: "#E74C3C"
+  color_control: "#3498DB"
+  color_neutral: "#7F8C8D"
+  dpi: 300
+  figsize_default: [10, 6]
