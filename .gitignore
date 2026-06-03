@@ -32,9 +32,8 @@ env/
 .DS_Store
 Thumbs.db
 
-# Reports (figures are generated; results.json is committed)
-reports/figures/*.png
-reports/figures/*.svg
+# Reports (figures and results are committed)
+# reports/figures/ — intentionally tracked so README renders on GitHub
 
 # Credentials / secrets
 .env
